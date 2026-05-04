@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dyslexia Reader settings</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="header">
+    <div class="logo">DyslexiaReader</div>
+    <div class="toggle-row">
+      <label class="switch">
+        <input type="checkbox" id="toggle-reader">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div class="control-group">
+        <label>Reading Ruler</label>
+        <div class="toggle-row" style="justify-content: flex-start; gap: 10px;">
+           <label class="switch" style="width: 34px; height: 20px;">
+            <input type="checkbox" id="toggle-ruler">
+            <span class="slider" style="border-radius: 20px;"></span>
+           </label>
+           <span style="font-size: 12px; color: var(--text);">Enable focus ruler</span>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="font-size">Font Size</label>
+        <input type="range" id="font-size" min="12" max="32" value="16">
+      </div>
+
+      <div class="control-group">
+        <label for="line-height">Line Spacing</label>
+        <input type="range" id="line-height" min="1" max="2.5" step="0.1" value="1.5">
+      </div>
+      
+      <div class="control-group">
+        <label for="letter-spacing">Letter Spacing</label>
+        <input type="range" id="letter-spacing" min="0" max="5" step="0.5" value="0">
+      </div>
+
+      <div class="control-group">
+        <label>Theme</label>
+        <div style="display: flex; gap: 8px;">
+           <button class="btn btn-secondary" style="flex:1" data-theme="default">Default</button>
+           <button class="btn btn-secondary" style="flex:1; background:#fdf6e3; color:#586e75;" data-theme="sepia">Sepia</button>
+           <button class="btn btn-secondary" style="flex:1; background:#000; color:#fff;" data-theme="dark">Dark</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Text to Speech</label>
+        <div style="display: flex; gap: 8px; justify-content: center;">
+          <button id="tts-play" class="btn btn-icon tts-btn" data-tooltip="Play">▶</button>
+          <button id="tts-pause" class="btn btn-icon tts-btn" data-tooltip="Pause">⏸</button>
+          <button id="tts-forward" class="btn btn-icon tts-btn" data-tooltip="Forward">⏭</button>
+          <button id="tts-stop" class="btn btn-icon tts-btn" data-tooltip="Stop">⏹</button>
+        </div>
+      </div>
+    </div>
+
+    <button id="simplify-btn" class="btn">
+      <span>✨ Simplify Text</span>
+    </button>
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
